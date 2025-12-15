@@ -1,0 +1,285 @@
+/* 基本設定とリセット */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    overflow: hidden; /* スクロールを禁止 */
+}
+
+/* 画面コンテナのスタイル */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* デフォルトで非表示 */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.active-screen {
+    display: flex; /* アクティブな画面のみ表示 */
+    opacity: 1;
+}
+
+/* --- スタート画面のスタイル --- */
+#startScreen {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* ゲーム開始までのフェードイン用 */
+    transition: background-image 0.5s ease-in-out;
+}
+
+/* --- キュートなボタンの基本スタイル --- */
+.cute-button, .gender-button {
+    padding: 15px 40px;
+    margin: 10px;
+    border: none;
+    border-radius: 50px; /* 超可愛い丸い形 */
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transform: scale(1);
+    animation: pulse 1.5s infinite alternate; /* リアルなゲームっぽい動き */
+}
+
+.cute-button:hover, .gender-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.cute-button {
+    background-color: #ff69b4; /* ホットピンク */
+    color: white;
+    border: 5px solid #ffb6c1; /* 薄いピンクの縁取り */
+}
+
+/* --- 性別選択画面のスタイル --- */
+#genderScreen {
+    /* モフモフ背景アニメーションの準備 */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite; /* モフモフが動く感じ */
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.selection-container {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.header-text {
+    font-size: 48px;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.5);
+}
+
+.gender-button {
+    width: 250px; /* 幅を統一 */
+    border: none;
+    border-radius: 25px; /* 超リアルな角丸 */
+}
+
+.pink-button {
+    background-color: #ff1493; /* ディープピンク */
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+    border: 4px solid #ff69b4;
+}
+
+.blue-button {
+    background-color: #1e90ff; /* ドジャーブルー */
+    color: white;
+    box-shadow: 0 0 20px rgba(30, 144, 255, 0.8);
+    border: 4px solid #87cefa;
+}
+
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 30px;
+    line-height: 50px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: background 0.2s;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background: white;
+}
+
+/* --- ゲーム画面のスタイル --- */
+#boyGameScreen, #girlGameScreen {
+    /* 背景は性別選択画面と同じモフモフで動くやつを維持 */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    cursor: crosshair; /* クリックを促すカーソル */
+}
+
+.game-ui {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.countdown-text, .time-display {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 72px;
+    font-weight: bolder;
+    text-shadow: 5px 5px 8px rgba(0, 0, 0, 0.8);
+    z-index: 10;
+}
+
+.score-display {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 15px;
+    border-radius: 10px;
+    z-index: 10;
+}
+
+.game-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- クソ最低なゲーム要素のスタイル --- */
+/* 女の子のケツの穴（動くターゲット） */
+#girlAsshole {
+    width: 150px;
+    height: 150px;
+    background-color: #ffc0cb; /* ピンク色 */
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 30px #ff69b4, inset 0 0 15px #c71585; /* リアルな感じ */
+    border: 5px solid #ff69b4;
+    cursor: pointer;
+    background-image: url('https://image.pollinations.ai/prompt/realistic,moving,pink,asshole'); /* リアルな動く穴の画像 */
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.05s linear; /* 滑らかな動き */
+}
+
+/* 男のアレ（プレイヤーの要素 - 見た目を変えて、タップで移動するように） */
+#boyDick {
+    width: 100px;
+    height: 300px;
+    background-color: #ff4500; /* オレンジレッド */
+    border-radius: 50px 50px 10px 10px;
+    position: absolute;
+    bottom: -100px; /* 画面下から登場するイメージ */
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px #ff0000;
+    z-index: 5;
+    background-image: url('https://image.pollinations.ai/prompt/realistic,penis,erect'); /* リアルなアレの画像 */
+    background-size: cover;
+    background-position: center;
+    transition: bottom 0.1s ease-out; /* 突き上げるような動き */
+}
+
+/* 女子ゲーム：男のアレ（動くターゲット） */
+#boyDickTarget {
+    width: 100px;
+    height: 300px;
+    background-color: #ff4500;
+    border-radius: 50px 50px 10px 10px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px #ff0000;
+    background-image: url('https://image.pollinations.ai/prompt/realistic,penis,erect');
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.1s linear; /* 滑らかな動き */
+}
+
+/* 女子ゲーム：自分のケツ（プレイヤーの要素） */
+#girlAss {
+    width: 250px;
+    height: 250px;
+    background-color: #ffb6c1; /* 薄ピンク */
+    border-radius: 50%;
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 30px #ff69b4;
+    border: 5px solid #ff69b4;
+    z-index: 5;
+    background-image: url('https://image.pollinations.ai/prompt/realistic,moving,buttocks'); /* リアルな動くケツの画像 */
+    background-size: cover;
+    background-position: center;
+    cursor: move; /* ドラッグできることを示す */
+}
+
+
+/* --- スコア画面のスタイル --- */
+.score-screen {
+    background: #1a1a2e; /* ダークな背景 */
+    color: #ffe6f2;
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.5);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+.score-screen h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #ff69b4;
+}
+
+.score-details p {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.score-details span {
+    font-weight: bold;
+    color: #ffb6c1;
+    margin-left: 10px;
+}

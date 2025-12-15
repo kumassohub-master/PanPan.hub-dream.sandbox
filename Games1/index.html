@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PiyoPiyoReal Fortnite!!!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="startScreen" class="screen active-screen" style="background-image: url('https://image.pollinations.ai/prompt/Real,Fortnite,chibi,anime,characters,on,mountain,at,sunset,with,glowing,city,hearts,and,purple,aesthetic');">
+        <button id="startButton" class="cute-button" style="opacity: 0;">スタート</button>
+    </div>
+
+    <div id="genderScreen" class="screen">
+        <button id="backButton" class="back-button">←</button>
+        <div class="selection-container">
+            <h1 class="header-text">どちらにしますか？</h1>
+            <button id="girlButton" class="gender-button pink-button">女の子</button>
+            <button id="boyButton" class="gender-button blue-button">男の子</button>
+        </div>
+    </div>
+
+    <div id="boyGameScreen" class="screen">
+        <div class="game-ui">
+            <p id="countdownDisplay" class="countdown-text"></p>
+            <div id="boyGameContainer" class="game-container">
+                <div id="girlAsshole" class="moving-target"></div>
+                <div id="boyDick" class="player-element"></div>
+            </div>
+            <p id="boyAttempts" class="score-display">間違えた回数: 0回</p>
+        </div>
+    </div>
+
+    <div id="girlGameScreen" class="screen">
+        <div class="game-ui">
+            <p id="girlGameTimer" class="time-display">残り時間: 60.00秒</p>
+            <div id="girlGameContainer" class="game-container">
+                <div id="boyDickTarget" class="moving-target"></div>
+                <div id="girlAss" class="player-element"></div>
+            </div>
+            <p id="girlDodgeCount" class="score-display">耐えれた回数: 0</p>
+        </div>
+    </div>
+
+    <div id="boyScoreScreen" class="screen score-screen">
+        <h2>記録</h2>
+        <div class="score-details">
+            <p>クリアタイム: <span id="boyFinalTime">000秒</span></p>
+            <p>間違えた回数: <span id="boyFinalAttempts">000回</span></p>
+        </div>
+        <button id="boyScoreBackButton" class="cute-button">戻る</button>
+    </div>
+
+    <div id="girlScoreScreen" class="screen score-screen">
+        <h2>記録</h2>
+        <div class="score-details">
+            <p>一分以内に耐えれた回数: <span id="girlFinalDodges">000</span></p>
+        </div>
+        <button id="girlScoreBackButton" class="cute-button">戻る</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
